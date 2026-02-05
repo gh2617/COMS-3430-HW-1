@@ -1,0 +1,212 @@
+:root {
+    --bg: #0b1020;
+    --panel: rgba(255, 255, 255, 0.06);
+    --text: #e8ecff;
+    --muted: rgba(232, 236, 255, 0.75);
+    --key: #f6f7ff;
+    --keyText: #111425;
+    --keyDown: #cdd6ff;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+  
+  * { box-sizing: border-box; }
+  
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    background: radial-gradient(1000px 700px at 20% 10%, #1d2a6a 0%, transparent 60%),
+                radial-gradient(800px 600px at 80% 30%, #3a1d6a 0%, transparent 55%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  
+  .topbar {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  
+  .topbar h1 {
+    font-size: 18px;
+    margin: 0;
+    letter-spacing: 0.2px;
+  }
+  
+  #startAudio {
+    margin-left: auto;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.10);
+    color: var(--text);
+    cursor: pointer;
+  }
+  
+  #startAudio:hover { background: rgba(255,255,255,0.14); }
+  #startAudio:disabled { opacity: 0.8; cursor: default; }
+  
+  .control {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.07);
+    color: var(--muted);
+  }
+  
+  select {
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(10, 14, 30, 0.6);
+    color: var(--text);
+  }
+  
+  main {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* ✅ Container: stack lane ABOVE piano */
+  .keyboard {
+    margin-top: 18px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;   /* <-- key fix */
+    align-items: center;      /* centers lane + piano */
+    gap: 14px;                /* spacing between lane and keyboard */
+  }
+  
+  /* --- Piano tutorial lane --- */
+  .lane {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    height: 260px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    overflow: hidden;
+  }
+  
+  .lane::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      to right,
+      rgba(255,255,255,0.08) 1px,
+      transparent 1px
+    );
+    background-size: 60px 100%;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  
+  .note-bar {
+    position: absolute;
+    bottom: 0;
+    border-radius: 10px 10px 6px 6px;
+    opacity: 0.9;
+    will-change: transform, height, opacity;
+  }
+  
+  .note-bar.released {
+    opacity: 0.75;
+  }
+  
+  /* Piano layout */
+  .piano {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+  }
+  
+  .whiteRow {
+    --gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--gap);
+  }
+  
+  .whiteKey {
+    user-select: none;
+    padding: 16px 10px;
+    border-radius: 14px;
+    background: var(--key);
+    color: var(--keyText);
+    box-shadow: 0 10px 24px var(--shadow);
+    border: 1px solid rgba(0,0,0,0.06);
+    min-height: 94px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 80ms ease, background 80ms ease;
+  }
+  
+  .whiteKey .k { font-weight: 800; font-size: 16px; }
+  .whiteKey .f { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+  
+  .blackRow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 0;
+    width: 100%;
+  }
+  
+  .blackKey {
+    position: absolute;
+    top: -6px;
+    z-index: 5;
+  
+    width: calc((100% - 11 * 10px) / 12 * 0.68);
+    height: 60px;
+  
+    border-radius: 12px;
+    background: #121527;
+    color: #e8ecff;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.12);
+  
+    transition: transform 80ms ease, background 80ms ease;
+  
+    left: calc(
+      ((100% - 11 * 10px) / 12) * (var(--after) + 1)
+      + 10px * (var(--after) + 1)
+      - (((100% - 11 * 10px) / 12) * 0.34)
+    );
+  
+    padding-top: 10px;
+  }
+  
+  .blackKey .k { font-weight: 800; font-size: 13px; opacity: 0.95; }
+  .blackKey .f { font-size: 10px; opacity: 0.75; }
+  
+  .whiteKey.pressed {
+    background: var(--keyDown);
+    transform: translateY(2px);
+  }
+  
+  .blackKey.pressed {
+    background: #2a2f52;
+    transform: translateY(2px);
+  }
+  

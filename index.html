@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Audio Synth</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Gustavo Hernandez: Web Audio Synth</h1>
+
+      <button id="startAudio">Start Audio</button>
+
+      <label class="control">
+        Waveform
+        <select id="waveform">
+          <option value="sine">sine</option>
+          <option value="sawtooth">sawtooth</option>
+          <option value="square">square</option>
+          <option value="triangle">triangle</option>
+        </select>
+      </label>
+    </header>
+
+    <main>
+    <p class="hint">
+            Click <b>Start Audio</b>, then play:
+            <span class="mono">A S D F G H J K L ; &apos; &#92;</span>
+            (black keys: <span class="mono">W E R Y U O P [</span>)
+    </p>
+          
+
+      <div id="keyboard" class="keyboard"></div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
